@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicacion PWA</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="manifest" href="manifest.json" />
+</head>
+
+<script>
+    // Checa que el serice worker este disponible
+    if ("serviceWorker" in navigator){
+        // Use the window load event to keep the page load performant
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js");
+        });
+    }
+</script>
+
+<body>
+    <div class="contact-card">
+        <div class="header">
+            <h2>
+                Agenda de Contactos
+            </h2>
+        </div>
+        <form id="new-contact-form" class="search-bar">
+            <input type="text" id="name" placeholder="Nombre" required autocomplete="name">
+            <input type="text" id="phone" placeholder="Telefono" required autocomplete="tel">
+            <input type="text" id="email" placeholder="Correo" required autocomplete="email">
+            <hr>
+            <button type="submit" class="add-button" id="new-contact-input">
+                Añadir
+            </button>
+        </form>
+        <div class="table">
+            <div class="table-header">
+                <div class="column-name">Nombre</div>
+                <div class="column-phone">Teléfono</div>
+                <div class="column-email">Correo</div>
+            </div>
+            <div id="contacts">
+                </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.min.js" integrity="sha512-LuXLH9xON6/aAGYxi4Z1Dx8588Z80gY3iMmGtUlYmblUc1ulC/cGHuANXIvm8fnIWp5ShUk2MRBIWylGguXF9g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="index.js"></script>
+</body>
+</html>
